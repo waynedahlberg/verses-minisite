@@ -9,11 +9,10 @@ const STAGE_DELAY_MS = 200;
 const STAGE_ID = "stage-styles";
 
 const stages = [
-  { label: "pixel", color: "oklch(0.78 0.14 55)" },
-  { label: "duotone", color: "oklch(0.62 0.16 255)" },
-  { label: "notdog", color: "oklch(0.74 0.16 145)" },
-  { label: "whiteboard", color: "oklch(0.9 0.04 95)" },
-  { label: "slab", color: "oklch(0.58 0.16 25)" },
+  { label: "Reading", color: "oklch(0.78 0.14 55)" },
+  { label: "Listening", color: "oklch(0.62 0.16 255)" },
+  { label: "Favorites", color: "oklch(0.74 0.16 145)" },
+  { label: "Search", color: "oklch(0.9 0.04 95)" },
 ];
 
 const stageSpring = {
