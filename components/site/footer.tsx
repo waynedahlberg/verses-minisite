@@ -12,10 +12,12 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-8 text-sm sm:px-8">
-      <p className="text-muted-foreground">© {year} Wayne Dahlberg</p>
-      <div className="ml-auto flex flex-wrap items-center justify-end gap-x-5 gap-y-3">
-        <nav aria-label="Legal" className="flex items-center gap-5">
+    <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-6 py-8 text-sm sm:flex-row sm:justify-between sm:px-8">
+      <p className="text-center text-muted-foreground sm:text-left">
+        © {year} Wayne Dahlberg
+      </p>
+      <div className="flex w-full items-center justify-between sm:ml-auto sm:w-auto sm:justify-end sm:gap-5">
+        <nav aria-label="Legal" className="contents sm:flex sm:items-center sm:gap-5">
           <Link href="/privacy" className={linkClass}>
             Privacy
           </Link>

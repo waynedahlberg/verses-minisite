@@ -14,7 +14,6 @@ const stages = [
   { label: "notdog", color: "oklch(0.74 0.16 145)" },
   { label: "whiteboard", color: "oklch(0.9 0.04 95)" },
   { label: "slab", color: "oklch(0.58 0.16 25)" },
-  { label: "vellum", color: "oklch(0.68 0.14 320)" },
 ];
 
 const stageSpring = {
