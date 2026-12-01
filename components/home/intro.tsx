@@ -53,7 +53,6 @@ function InfoIcon() {
 export function Intro() {
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(false);
   const sponsorRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
@@ -65,7 +64,6 @@ export function Intro() {
 
   useEffect(() => {
     if (!open) return;
-    const frame = window.requestAnimationFrame(() => setShown(true));
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -75,14 +73,9 @@ export function Intro() {
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
-      window.cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) setShown(false);
   }, [open]);
 
   async function copyCommand() {
@@ -107,27 +100,29 @@ export function Intro() {
   }
 
   return (
-    <section className="flex flex-col gap-10">
+    <section className="flex animate-none! flex-col gap-10">
       <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-tight tracking-tight font-bold">
         <span className="block">Read the Scriptures</span>
         <span className="block">Every Day</span>
       </h1>
+      <div className="reveal-items">
+        <div className="flex flex-col gap-10">
       <p className="max-w-md text-lg leading-relaxed">
         The goal of Verses is to help you spend time in the Scriptures every day. Read quietly, listen on the go, and keep your place as progress toward a reading goal.
       </p>
-      <div className="mt-2 flex max-w-135 items-center gap-2 rounded-full bg-[#ebebed] p-1.5 pl-5 text-sm shadow-sm">
+      <div className="mt-2 flex max-w-135 items-center gap-2 rounded-full bg-muted p-1.5 pl-5 text-sm shadow-sm">
         <code className="min-w-0 flex-1 truncate py-2 font-mono font-semibold tracking-tight">
           <span className="opacity-40 select-none">$ </span>
           <span className="text-brand-secondary">npx</span>
           <span> example add </span>
-          <span className="text-emerald-700">your-org/app</span>
-          <span className="text-sky-700"> --name </span>
-          <span className="text-emerald-700">sample</span>
+          <span className="text-emerald-700 dark:text-emerald-400">your-org/app</span>
+          <span className="text-sky-700 dark:text-sky-400"> --name </span>
+          <span className="text-emerald-700 dark:text-emerald-400">sample</span>
         </code>
         <button
           type="button"
           onClick={copyCommand}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 font-medium transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-400"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-background px-3.5 font-medium transition-colors hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_6%)] focus-visible:outline-2 focus-visible:outline-ring"
         >
           <CopyIcon />
           {copied ? "Copied" : "Copy"}
@@ -155,7 +150,7 @@ export function Intro() {
             <div
               role="dialog"
               aria-labelledby={titleId}
-              className={`absolute bottom-full left-1/2 z-20 mb-3 w-80 origin-bottom -translate-x-1/2 rounded-2xl bg-neutral-950/65 p-4 text-sm leading-relaxed text-white shadow-lg backdrop-blur-md transition-[scale,opacity] duration-150 ease-out ${shown ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}
+              className="absolute bottom-full left-1/2 z-20 mb-3 w-80 origin-bottom -translate-x-1/2 scale-100 rounded-2xl bg-foreground/80 p-4 text-sm leading-relaxed text-background opacity-100 shadow-lg backdrop-blur-md transition-[scale,opacity] duration-150 ease-out starting:scale-95 starting:opacity-0"
             >
               <h2 id={titleId} className="font-semibold">
                 This spot is open
@@ -167,6 +162,8 @@ export function Intro() {
             </div>
           ) : null}
         </span>
+      </div>
+        </div>
       </div>
     </section>
   );

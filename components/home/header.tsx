@@ -45,7 +45,7 @@ export function Header() {
       <div className="flex items-center gap-2">
         <a
           href="#source"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ebebed] px-3.5 text-sm font-medium transition-colors hover:bg-neutral-200"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]"
         >
           {/* <IconMail className="size-3.5" aria-hidden="true" stroke={2} /> */}
           Contact

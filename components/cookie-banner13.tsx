@@ -35,7 +35,7 @@ function CookieCard({
   return (
     <div
       className={cn(
-        "relative z-10 w-[min(24rem,calc(100vw-2rem))] rounded-xl bg-gray-50 p-4 shadow-2xl shadow-black/10",
+        "relative z-10 w-[min(24rem,calc(100vw-2rem))] rounded-xl bg-muted p-4 text-foreground shadow-2xl shadow-black/10",
         className,
       )}
     >
@@ -45,7 +45,7 @@ function CookieCard({
         <Button size="sm" variant="secondary" onClick={() => choose("rejected")}>
           {rejectText}
         </Button>
-        <Button size="sm" variant="default" onClick={() => choose("accepted")}>
+        <Button size="sm" variant="primary" onClick={() => choose("accepted")}>
           {acceptText}
         </Button>
       </div>
@@ -55,7 +55,7 @@ function CookieCard({
 
 function CookieBanner13({
   title = "We use cookies",
-  description = "We store one cookie to remember this choice. Optional cookies stay off unless you accept.",
+  description = "We use cookies to improve your experience on our website.",
   rejectText = "Reject",
   acceptText = "Accept",
   className,
@@ -80,7 +80,7 @@ function CookieBanner13({
         position: "bottom-right",
         unstyled: true,
         dismissible: false,
-        className: "bg-gray-50",
+        className: "bg-muted",
       },
     );
   }, [acceptText, className, description, rejectText, title]);
