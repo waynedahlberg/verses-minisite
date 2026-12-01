@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IconMail } from "@tabler/icons-react";
+import { IconPropeller } from '@tabler/icons-react';
 
 function Mark() {
   return (
@@ -47,18 +47,15 @@ export function Header() {
           href="#source"
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ebebed] px-3.5 text-sm font-medium transition-colors hover:bg-neutral-200"
         >
-          <IconMail className="size-3.5" aria-hidden="true" stroke={2} />
-          <span>
-            Star
-            <span className="max-sm:hidden"> on GitHub</span>
-          </span>
+          {/* <IconMail className="size-3.5" aria-hidden="true" stroke={2} /> */}
+          Contact
         </a>
         <a
           href="#sponsor"
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-solid px-3.5 text-sm font-medium text-brand-950 transition-colors hover:bg-brand-solid_hover"
         >
-          <HeartIcon />
-          Sponsor
+          <IconPropeller className="size-3.5" aria-hidden="true" stroke={2} />
+          Join TestFlight
         </a>
       </div>
     </header>

@@ -108,20 +108,12 @@ export function Intro() {
 
   return (
     <section className="flex flex-col gap-10">
-      <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">
-        <span className="block">A short headline</span>
-        <span className="block">on two lines</span>
+      <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-tight tracking-tight font-bold">
+        <span className="block">Read the Scriptures</span>
+        <span className="block">Every Day</span>
       </h1>
       <p className="max-w-md text-lg leading-relaxed">
-        A supporting paragraph that explains the product in a sentence or two,
-        with a{" "}
-        <a
-          href="#details"
-          className="underline decoration-dotted underline-offset-2 transition-[text-decoration-color] hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
-        >
-          dotted link
-        </a>{" "}
-        and enough length to wrap the way the layout expects.
+        The goal of Verses is to help you spend time in the Scriptures every day. Read quietly, listen on the go, and keep your place as progress toward a reading goal.
       </p>
       <div className="mt-2 flex max-w-135 items-center gap-2 rounded-full bg-[#ebebed] p-1.5 pl-5 text-sm shadow-sm">
         <code className="min-w-0 flex-1 truncate py-2 font-mono font-semibold tracking-tight">

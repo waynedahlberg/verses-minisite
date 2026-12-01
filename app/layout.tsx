@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { CookieBanner13 } from "@/components/cookie-banner13";
 import { Grain } from "@/components/ui/grain";
 import { allo } from "@/fonts/allo";
-import "./styles/globals.css";
-import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { Inter } from "next/font/google";
+import { Toaster } from "sonner";
+import "./styles/globals.css";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -24,6 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="isolate flex min-h-dvh flex-col bg-primary text-primary">
           <Grain />
           {children}
+          <Toaster theme="light" position="bottom-right" offset={16} style={{ fontFamily: "inherit" }} />
+          <CookieBanner13 />
         </div>
       </body>
     </html>

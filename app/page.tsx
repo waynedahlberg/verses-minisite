@@ -1,4 +1,3 @@
-import { CookieConsent } from "@/components/home/cookie-consent";
 import { Header } from "@/components/home/header";
 import { Intro } from "@/components/home/intro";
 import { StageSlot } from "@/components/home/stage-slot";
@@ -13,7 +12,6 @@ export default function Home() {
           <StageSlot />
         </main>
       </div>
-      <CookieConsent />
     </>
   );
 }
