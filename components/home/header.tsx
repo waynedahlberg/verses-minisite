@@ -1,20 +1,12 @@
+import Link from "next/link";
+import { IconMail } from "@tabler/icons-react";
+
 function Mark() {
   return (
     <span
       aria-hidden="true"
       className="size-6 shrink-0 rounded-md bg-brand-solid"
     />
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M8 1.4 9.9 5.3l4.2.6-3.1 3 0.7 4.2L8 11.1 4.3 13.1l0.7-4.2-3.1-3 4.2-.6L8 1.4Z"
-      />
-    </svg>
   );
 }
 
@@ -38,16 +30,16 @@ export function Header() {
           aria-label="Breadcrumb"
           className="flex items-center gap-0 text-[17px] font-semibold tracking-tight whitespace-nowrap"
         >
-          <a href="/" className="opacity-45 hover:underline max-sm:hidden">
-            home
-          </a>
-          <span
+          <Link href="/" className="hover:underline max-sm:hidden">
+            Verses
+          </Link>
+          {/* <span
             aria-hidden="true"
             className="inline-flex size-4 items-center justify-center text-[15px] leading-none font-normal opacity-40 max-sm:hidden"
           >
             /
           </span>
-          <span aria-current="page">page</span>
+          <span aria-current="page">TestFlight</span> */}
         </nav>
       </div>
       <div className="flex items-center gap-2">
@@ -55,7 +47,7 @@ export function Header() {
           href="#source"
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#ebebed] px-3.5 text-sm font-medium transition-colors hover:bg-neutral-200"
         >
-          <StarIcon />
+          <IconMail className="size-3.5" aria-hidden="true" stroke={2} />
           <span>
             Star
             <span className="max-sm:hidden"> on GitHub</span>
