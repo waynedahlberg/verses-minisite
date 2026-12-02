@@ -1,11 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import { IconPropeller } from '@tabler/icons-react';
 
 function Mark() {
   return (
-    <span
-      aria-hidden="true"
-      className="size-6 shrink-0 rounded-md bg-brand-solid"
+    <Image
+      src="/images/favicon96-ico.png"
+      alt=""
+      width={48}
+      height={48}
+      className="size-6 shrink-0"
+      aria-hidden
     />
   );
 }
@@ -24,25 +29,20 @@ function HeartIcon() {
 export function Header() {
   return (
     <header className="relative z-10 flex h-20 items-center justify-between gap-4">
-      <div className="flex items-center gap-2.5">
+      <Link
+        href="/"
+        className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight whitespace-nowrap"
+      >
         <Mark />
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-0 text-[17px] font-semibold tracking-tight whitespace-nowrap"
+        <span className="hover:underline max-sm:sr-only sm:not-sr-only">Verses</span>
+      </Link>
+      <div className="flex items-center gap-3 sm:gap-4">
+        <Link
+          href="/blog"
+          className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
-          <Link href="/" className="hover:underline max-sm:hidden">
-            Verses
-          </Link>
-          {/* <span
-            aria-hidden="true"
-            className="inline-flex size-4 items-center justify-center text-[15px] leading-none font-normal opacity-40 max-sm:hidden"
-          >
-            /
-          </span>
-          <span aria-current="page">TestFlight</span> */}
-        </nav>
-      </div>
-      <div className="flex items-center gap-2">
+          Blog
+        </Link>
         <a
           href="#source"
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]"

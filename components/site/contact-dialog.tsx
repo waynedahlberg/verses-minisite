@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -35,7 +35,11 @@ import {
 const linkClass =
   "text-muted-foreground transition-colors hover:text-foreground";
 
-export function ContactDialog() {
+export function ContactDialog({
+  children,
+}: {
+  children?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState("");
   const [email, setEmail] = useState("");
@@ -60,7 +64,11 @@ export function ContactDialog() {
         if (!next) reset();
       }}
     >
-      <DialogTrigger className={linkClass}>Contact</DialogTrigger>
+      {children ? (
+        <DialogTrigger asChild>{children}</DialogTrigger>
+      ) : (
+        <DialogTrigger className={linkClass}>Contact</DialogTrigger>
+      )}
       <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Get in touch</DialogTitle>

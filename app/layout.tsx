@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { CookieBanner13 } from "@/components/cookie-banner13";
 import { Footer } from "@/components/site/footer";
 import { AppToaster } from "@/components/site/toaster";
-import { Grain } from "@/components/ui/grain";
 import { allo } from "@/fonts/allo";
 import { cn } from "@/lib/utils";
 import { MotionConfig } from "motion/react";
@@ -25,8 +24,8 @@ const themeScript = `(function(){try{var key="theme";var stored=localStorage.get
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
   ],
 };
 
@@ -37,7 +36,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <MotionConfig reducedMotion="user">
           <div className="isolate flex min-h-dvh flex-col bg-background text-foreground">
-            <Grain />
             {children}
             <Footer />
             <AppToaster />

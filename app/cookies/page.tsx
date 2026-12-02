@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
+import { Blogpost10 } from "@/components/blogpost10";
 import { Header } from "@/components/home/header";
+import { formatDisplayDate, getPage } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Cookies",
-  description: "How Verses uses cookies.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("cookies");
+  return {
+    title: page.meta.title,
+    description: page.meta.summary ?? "How Verses uses cookies.",
+  };
+}
 
-export default function CookiesPage() {
+export default async function CookiesPage() {
+  const page = await getPage("cookies");
+
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:px-8">
       <Header />
-      <main className="reveal-landing-subtle max-w-prose py-12">
-        <div className="flex flex-col gap-3">
-          <h1 className="animate-none! text-title font-semibold tracking-tight">
-            Cookies
-          </h1>
-          <p className="text-muted-foreground">
-            Verses stores one first-party cookie, cookie_consent, after you accept
-            or reject optional cookies. Optional cookies are used only when you
-            accept.
-          </p>
-        </div>
-      </main>
+      <Blogpost10
+        title={page.meta.title}
+        kicker="LEGAL"
+        date={formatDisplayDate(page.meta.updated ?? page.meta.date)}
+        datePrefix="Updated"
+      >
+        {page.content}
+      </Blogpost10>
     </div>
   );
 }

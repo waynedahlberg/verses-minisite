@@ -66,16 +66,15 @@ interface DialogSlotProps
 }
 
 const DialogTrigger = forwardRef<HTMLButtonElement, DialogSlotProps>(
-  ({ render, asChild, children, ...props }, ref) =>
-    render ? (
-      <DialogPrimitive.Trigger ref={ref} {...props}>
-        {render}
-      </DialogPrimitive.Trigger>
-    ) : (
-      <DialogPrimitive.Trigger ref={ref} {...props}>
-        {children}
-      </DialogPrimitive.Trigger>
-    )
+  ({ render, asChild, children, ...props }, ref) => (
+    <DialogPrimitive.Trigger
+      ref={ref}
+      asChild={asChild || Boolean(render)}
+      {...props}
+    >
+      {render ?? children}
+    </DialogPrimitive.Trigger>
+  )
 );
 DialogTrigger.displayName = "DialogTrigger";
 

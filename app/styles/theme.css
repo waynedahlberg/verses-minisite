@@ -111,6 +111,9 @@
     --color-alpha-white: rgb(255 255 255);
     --color-alpha-black: rgb(0 0 0);
 
+    /* Neutrals are Tailwind Slate so the gray ramp carries a faint blue,
+       matching the app icon. Brand gold stays on its own scale. */
+
     /* Amber brand scale. 500 (#DB9000) is the primary brand color. 600+ is for text on white. */
     --color-brand-50: rgb(252 246 238);
     --color-brand-100: rgb(250 237 222);
@@ -160,16 +163,16 @@
     --color-utility-brand-900: var(--color-brand-900);
     --color-utility-brand-900_alt: var(--color-brand-900);
 
-    --color-utility-neutral-50: var(--color-neutral-50);
-    --color-utility-neutral-100: var(--color-neutral-100);
-    --color-utility-neutral-200: var(--color-neutral-200);
-    --color-utility-neutral-300: var(--color-neutral-300);
-    --color-utility-neutral-400: var(--color-neutral-400);
-    --color-utility-neutral-500: var(--color-neutral-500);
-    --color-utility-neutral-600: var(--color-neutral-600);
-    --color-utility-neutral-700: var(--color-neutral-700);
-    --color-utility-neutral-800: var(--color-neutral-800);
-    --color-utility-neutral-900: var(--color-neutral-900);
+    --color-utility-neutral-50: var(--color-slate-50);
+    --color-utility-neutral-100: var(--color-slate-100);
+    --color-utility-neutral-200: var(--color-slate-200);
+    --color-utility-neutral-300: var(--color-slate-300);
+    --color-utility-neutral-400: var(--color-slate-400);
+    --color-utility-neutral-500: var(--color-slate-500);
+    --color-utility-neutral-600: var(--color-slate-600);
+    --color-utility-neutral-700: var(--color-slate-700);
+    --color-utility-neutral-800: var(--color-slate-800);
+    --color-utility-neutral-900: var(--color-slate-900);
 
     --color-utility-red-50: var(--color-red-50);
     --color-utility-red-100: var(--color-red-100);
@@ -280,20 +283,20 @@
     --color-utility-amber-700: var(--color-amber-700);
 
     /* TEXT COLORS */
-    --color-text-primary: var(--color-neutral-900);
-    --color-text-tertiary: var(--color-neutral-600);
+    --color-text-primary: var(--color-slate-900);
+    --color-text-tertiary: var(--color-slate-600);
     --color-text-error-primary: var(--color-red-600);
     --color-text-warning-primary: var(--color-yellow-600);
     --color-text-success-primary: var(--color-green-600);
-    --color-text-secondary: var(--color-neutral-700);
-    --color-text-secondary_hover: var(--color-neutral-800);
-    --color-text-tertiary_hover: var(--color-neutral-700);
+    --color-text-secondary: var(--color-slate-700);
+    --color-text-secondary_hover: var(--color-slate-800);
+    --color-text-tertiary_hover: var(--color-slate-700);
     --color-text-brand-secondary: var(--color-brand-600);
-    --color-text-placeholder: var(--color-neutral-500);
+    --color-text-placeholder: var(--color-slate-500);
     --color-text-brand-tertiary: var(--color-brand-600);
-    --color-text-editor-icon-fg: var(--color-neutral-400);
-    --color-text-editor-icon-fg_active: var(--color-neutral-500);
-    --color-text-quaternary: var(--color-neutral-500);
+    --color-text-editor-icon-fg: var(--color-slate-400);
+    --color-text-editor-icon-fg_active: var(--color-slate-500);
+    --color-text-quaternary: var(--color-slate-500);
     --color-text-brand-primary: var(--color-brand-900);
     --color-text-primary_on-brand: var(--color-white);
     --color-text-secondary_on-brand: var(--color-brand-200);
@@ -304,39 +307,39 @@
     --color-text-brand-secondary_hover: var(--color-brand-700);
 
     /* BORDER COLORS */
-    --color-border-primary: var(--color-neutral-300);
-    --color-border-secondary: var(--color-neutral-200);
+    --color-border-primary: var(--color-slate-300);
+    --color-border-secondary: var(--color-slate-200);
     --color-border-secondary_alt: rgb(0 0 0 / 0.1);
-    --color-border-tertiary: var(--color-neutral-100);
+    --color-border-tertiary: var(--color-slate-100);
     --color-border-error: var(--color-red-500);
     --color-border-error_subtle: var(--color-red-300);
     --color-border-brand: var(--color-brand-500);
     --color-border-brand_alt: var(--color-brand-500);
 
     /* FOREGROUND COLORS */
-    --color-fg-secondary: var(--color-neutral-700);
+    --color-fg-secondary: var(--color-slate-700);
     --color-fg-warning-primary: var(--color-yellow-600);
     --color-fg-success-primary: var(--color-green-600);
     --color-fg-white: var(--color-white);
     --color-fg-success-secondary: var(--color-green-500);
-    --color-fg-secondary_hover: var(--color-neutral-800);
-    --color-fg-primary: var(--color-neutral-900);
+    --color-fg-secondary_hover: var(--color-slate-800);
+    --color-fg-primary: var(--color-slate-900);
     --color-fg-brand-secondary: var(--color-brand-500);
     --color-fg-brand-primary: var(--color-brand-500);
-    --color-fg-quaternary: var(--color-neutral-400);
-    --color-fg-quaternary_hover: var(--color-neutral-500);
+    --color-fg-quaternary: var(--color-slate-400);
+    --color-fg-quaternary_hover: var(--color-slate-500);
     --color-fg-error-primary: var(--color-red-600);
     --color-fg-warning-secondary: var(--color-yellow-500);
     --color-fg-error-secondary: var(--color-red-500);
-    --color-fg-tertiary: var(--color-neutral-600);
-    --color-fg-tertiary_hover: var(--color-neutral-700);
+    --color-fg-tertiary: var(--color-slate-600);
+    --color-fg-tertiary_hover: var(--color-slate-700);
     --color-fg-brand-primary_alt: var(--color-fg-brand-primary);
     --color-fg-brand-secondary_alt: var(--color-fg-brand-secondary);
     --color-fg-brand-secondary_hover: var(--color-brand-600);
 
     /* BACKGROUND COLORS */
     --color-bg-primary: var(--color-white);
-    --color-bg-tertiary: var(--color-neutral-100);
+    --color-bg-tertiary: var(--color-slate-100);
     --color-bg-brand-primary: var(--color-brand-50);
     --color-bg-error-secondary: var(--color-red-100);
     --color-bg-warning-primary: var(--color-yellow-50);
@@ -344,25 +347,25 @@
     --color-bg-success-primary: var(--color-green-50);
     --color-bg-success-secondary: var(--color-green-100);
     --color-bg-brand-solid: var(--color-brand-500);
-    --color-bg-secondary-solid: var(--color-neutral-600);
+    --color-bg-secondary-solid: var(--color-slate-600);
     --color-bg-error-solid: var(--color-red-600);
     --color-bg-warning-solid: var(--color-yellow-600);
     --color-bg-success-solid: var(--color-green-600);
-    --color-bg-secondary_hover: var(--color-neutral-100);
-    --color-bg-primary_hover: var(--color-neutral-50);
+    --color-bg-secondary_hover: var(--color-slate-100);
+    --color-bg-primary_hover: var(--color-slate-50);
     /* 400 stays light enough for a dark label. 600 does not. */
     --color-bg-brand-solid_hover: var(--color-brand-400);
     --color-bg-error-primary: var(--color-red-50);
     --color-bg-brand-secondary: var(--color-brand-100);
-    --color-bg-secondary: var(--color-neutral-50);
-    --color-bg-quaternary: var(--color-neutral-200);
+    --color-bg-secondary: var(--color-slate-50);
+    --color-bg-quaternary: var(--color-slate-200);
     --color-bg-primary_alt: var(--color-white);
     --color-bg-brand-primary_alt: var(--color-brand-50);
-    --color-bg-secondary_alt: var(--color-neutral-50);
-    --color-bg-overlay: var(--color-neutral-950);
+    --color-bg-secondary_alt: var(--color-slate-50);
+    --color-bg-overlay: var(--color-slate-950);
     --color-bg-brand-section: var(--color-brand-800);
     --color-bg-brand-section_subtle: var(--color-brand-700);
-    --color-bg-primary-solid: var(--color-neutral-950);
+    --color-bg-primary-solid: var(--color-slate-950);
     --color-bg-error-solid_hover: var(--color-red-700);
 
     /* COMPONENT COLORS */
@@ -370,7 +373,7 @@
     --color-avatar-styles-bg-neutral: 224 224 224 1;
     --color-featured-icon-light-fg-brand: var(--color-brand-500);
     --color-featured-icon-light-fg-error: var(--color-red-600);
-    --color-featured-icon-light-fg-gray: var(--color-neutral-500);
+    --color-featured-icon-light-fg-gray: var(--color-slate-500);
     --color-featured-icon-light-fg-success: var(--color-green-600);
     --color-featured-icon-light-fg-warning: var(--color-yellow-600);
     --color-focus-ring-error: var(--color-red-500);
@@ -379,14 +382,14 @@
     --color-footer-button-fg_hover: var(--color-white);
     --color-icon-fg-brand: var(--color-brand-500);
     --color-icon-fg-brand_on-brand: var(--color-brand-200);
-    --color-screen-mockup-border: var(--color-neutral-900);
+    --color-screen-mockup-border: var(--color-slate-900);
 
     --color-slider-handle-bg: var(--color-white);
     --color-slider-handle-border: var(--color-brand-500);
-    --color-toggle-border: var(--color-neutral-300);
+    --color-toggle-border: var(--color-slate-300);
     --color-toggle-slim-border_pressed-hover: var(--color-bg-brand-solid_hover);
     --color-toggle-slim-border_pressed: var(--color-bg-brand-solid);
-    --color-tooltip-supporting-text: var(--color-neutral-300);
+    --color-tooltip-supporting-text: var(--color-slate-300);
 
     /* BACKGROUND PROPERTY COLORS */
     --background-color-primary: var(--color-bg-primary);
