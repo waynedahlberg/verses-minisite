@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
 
 const command = "npx example add your-org/app --name sample";
 
@@ -101,68 +102,72 @@ export function Intro() {
 
   return (
     <section className="flex animate-none! flex-col gap-10">
-      <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-tight tracking-tight font-bold">
-        <span className="block">Read the Scriptures</span>
-        <span className="block">Every Day</span>
-      </h1>
+      <div className="flex flex-col gap-6">
+        <Image
+          src="/images/app-icon-27-1024.png"
+          alt="Verses"
+          width={80}
+          height={80}
+          priority
+          className="size-20"
+        />
+        <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-tight tracking-tight font-bold">
+          <span className="block">Read the Scriptures</span>
+          <span className="block">Every Day</span>
+        </h1>
+      </div>
       <div className="reveal-items">
         <div className="flex flex-col gap-10">
-      <p className="max-w-md text-lg leading-relaxed">
-        The goal of Verses is to help you spend time in the Scriptures every day. Read quietly, listen on the go, and keep your place as progress toward a reading goal.
-      </p>
-      <div className="mt-2 flex max-w-135 items-center gap-2 rounded-full bg-muted p-1.5 pl-5 text-sm shadow-sm">
-        <code className="min-w-0 flex-1 truncate py-2 font-mono font-semibold tracking-tight">
-          <span className="opacity-40 select-none">$ </span>
-          <span className="text-brand-secondary">npx</span>
-          <span> example add </span>
-          <span className="text-emerald-700 dark:text-emerald-400">your-org/app</span>
-          <span className="text-sky-700 dark:text-sky-400"> --name </span>
-          <span className="text-emerald-700 dark:text-emerald-400">sample</span>
-        </code>
-        <button
-          type="button"
-          onClick={copyCommand}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-background px-3.5 font-medium transition-colors hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_6%)] focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          <CopyIcon />
-          {copied ? "Copied" : "Copy"}
-        </button>
-      </div>
-      <p className="-mb-9 text-sm opacity-50">
-        A quieter line of helper text.
-      </p>
-      <div className="flex items-baseline gap-1.25">
-        <span className="text-sm opacity-50">Not affiliated with</span>
-        <span ref={sponsorRef} className="relative">
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={titleId}
-            onClick={() => setOpen((value) => !value)}
-            className="inline-flex cursor-pointer items-baseline gap-1.25 rounded-md opacity-50 transition-opacity hover:opacity-75 focus-visible:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400"
-          >
-            <span className="font-display text-sm font-black tracking-[-0.075em] uppercase italic">
-              sample
-            </span>
-            <InfoIcon />
-          </button>
-          {open ? (
-            <div
-              role="dialog"
-              aria-labelledby={titleId}
-              className="absolute bottom-full left-1/2 z-20 mb-3 w-80 origin-bottom -translate-x-1/2 scale-100 rounded-2xl bg-foreground/80 p-4 text-sm leading-relaxed text-background opacity-100 shadow-lg backdrop-blur-md transition-[scale,opacity] duration-150 ease-out starting:scale-95 starting:opacity-0"
+          <p className="max-w-md text-lg leading-relaxed">
+            The goal of Verses is to help you spend time in the Scriptures every day. Read quietly, listen on the go, and keep your place as progress toward a reading goal.
+          </p>
+          <div className="mt-2 flex max-w-135 items-center gap-2 rounded-full bg-muted p-1.5 pl-5 text-sm shadow-sm">
+            <code className="min-w-0 flex-1 truncate py-2 font-mono font-semibold tracking-tight">
+              <span className="opacity-40 select-none">$ </span>
+              <span className="text-brand-secondary">npx</span>
+              <span> example add </span>
+              <span className="text-emerald-700 dark:text-emerald-400">your-org/app</span>
+              <span className="text-sky-700 dark:text-sky-400"> --name </span>
+              <span className="text-emerald-700 dark:text-emerald-400">sample</span>
+            </code>
+            <button
+              type="button"
+              onClick={copyCommand}
+              className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-background px-3.5 font-medium transition-colors hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_6%)] focus-visible:outline-2 focus-visible:outline-ring"
             >
-              <h2 id={titleId} className="font-semibold">
-                This spot is open
-              </h2>
-              <p className="mt-1 opacity-70">
-                A short explanation of what this label means when someone
-                opens it.
-              </p>
-            </div>
-          ) : null}
-        </span>
-      </div>
+              <CopyIcon />
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <p className="-mb-9 text-sm opacity-50">
+            A quieter line of helper text.
+          </p>
+          <div className="flex items-baseline gap-1.25">
+            <span className="text-sm opacity-50">Not affiliated with</span>
+            <span ref={sponsorRef} className="relative">
+              <span className="font-semibold text-sm opacity-65">
+                The Church of Jesus Christ of Latter-day Saints.{' '}
+                <span className="text-xs opacity-50">
+              <InfoIcon />
+                </span>
+              </span>
+              {open ? (
+                <div
+                  role="dialog"
+                  aria-labelledby={titleId}
+                  className="absolute bottom-full left-1/2 z-20 mb-3 w-80 origin-bottom -translate-x-1/2 scale-100 rounded-2xl bg-foreground/80 p-4 text-sm leading-relaxed text-background opacity-100 shadow-lg backdrop-blur-md transition-[scale,opacity] duration-150 ease-out starting:scale-95 starting:opacity-0"
+                >
+                  <h2 id={titleId} className="font-semibold">
+                    This spot is open
+                  </h2>
+                  <p className="mt-1 opacity-70">
+                    A short explanation of what this label means when someone
+                    opens it.
+                  </p>
+                </div>
+              ) : null}
+            </span>
+          </div>
         </div>
       </div>
     </section>

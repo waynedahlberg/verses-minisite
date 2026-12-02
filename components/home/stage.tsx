@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Tabs, TabsItem } from "@/components/ui/tabs";
 import { spring } from "@/lib/springs";
+import { STAGE_DWELL_MS, nextStageIndex } from "@/lib/stage";
 
 const STAGE_DELAY_MS = 200;
 const STAGE_ID = "stage-styles";
@@ -23,22 +24,34 @@ const stageSpring = {
 
 export function Stage() {
   const [selected, setSelected] = useState(0);
+  const selectedRef = useRef(selected);
   const pending = useRef<number | null>(null);
+  const dwell = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
+  selectedRef.current = selected;
 
-  useEffect(
-    () => () => {
-      if (pending.current != null) window.clearTimeout(pending.current);
-    },
-    [],
-  );
+  function clearTimer(timer: typeof pending) {
+    if (timer.current != null) {
+      window.clearTimeout(timer.current);
+      timer.current = null;
+    }
+  }
+
+  function armDwell() {
+    clearTimer(dwell);
+    dwell.current = window.setTimeout(() => {
+      dwell.current = null;
+      select(nextStageIndex(selectedRef.current, stages.length));
+    }, STAGE_DWELL_MS);
+  }
 
   function select(index: number) {
-    if (pending.current != null) {
-      window.clearTimeout(pending.current);
-      pending.current = null;
+    clearTimer(dwell);
+    clearTimer(pending);
+    if (index === selectedRef.current) {
+      armDwell();
+      return;
     }
-    if (index === selected) return;
     if (reduceMotion) {
       setSelected(index);
       return;
@@ -48,6 +61,22 @@ export function Stage() {
       setSelected(index);
     }, STAGE_DELAY_MS);
   }
+
+  useEffect(() => {
+    armDwell();
+    const onVisibility = () => {
+      if (document.hidden) clearTimer(dwell);
+      else armDwell();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearTimer(dwell);
+      clearTimer(pending);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+    // Restart the dwell whenever the visible tab changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
 
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 lg:max-w-none">
