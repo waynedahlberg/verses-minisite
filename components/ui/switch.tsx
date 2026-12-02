@@ -314,11 +314,15 @@ const Switch = forwardRef<HTMLDivElement, SwitchProps>(
         >
           {/* asChild makes the motion.span itself Radix's thumb, so its
               data-state attributes land on the element that animates. */}
-          <SwitchPrimitive.Thumb render={<motion.span className={cn("absolute top-0 left-0 block bg-white shadow-sm", sharp ? "rounded-none" : "rounded-full")} initial={false} style={{ x: motionX }} animate={{
-                                y: thumbY,
-                                width: thumbWidth,
-                                height: thumbHeight,
-                              }} transition={hasMounted.current ? (thumbTransition ?? spring.moderate) : { duration: 0 }} />}></SwitchPrimitive.Thumb>
+          <SwitchPrimitive.Thumb asChild>
+            <motion.span
+              className={cn("absolute top-0 left-0 block bg-white shadow-sm", sharp ? "rounded-none" : "rounded-full")}
+              initial={false}
+              style={{ x: motionX }}
+              animate={{ y: thumbY, width: thumbWidth, height: thumbHeight }}
+              transition={hasMounted.current ? (thumbTransition ?? spring.moderate) : { duration: 0 }}
+            />
+          </SwitchPrimitive.Thumb>
         </SwitchPrimitive.Root>
 
         {/* Label */}

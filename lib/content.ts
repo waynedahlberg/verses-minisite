@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
 import matter from "gray-matter";
-import { compileMDX } from "next-mdx-remote/rsc";
+import { compileMDX, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import { mdxComponents } from "@/components/mdx/components";
@@ -28,13 +28,13 @@ async function readIndex(dir: string) {
   return fs.readFile(path.join(dir, "index.mdx"), "utf8");
 }
 
-const mdxOptions = {
+const mdxOptions: MDXRemoteProps["options"] = {
   parseFrontmatter: true,
   mdxOptions: {
     remarkPlugins: [remarkGfm],
     rehypePlugins: [rehypeSlug],
   },
-} as const;
+};
 
 export async function listBlogPosts(env?: string): Promise<ListedPost[]> {
   "use cache";

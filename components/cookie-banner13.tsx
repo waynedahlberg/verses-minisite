@@ -81,7 +81,7 @@ function CookieBanner13({
         unstyled: true,
         dismissible: false,
         className: "bg-muted",
-        offset: { bottom: 88, left: 16, right: 16 },
+        style: { marginBottom: 72 },
       },
     );
   }, [acceptText, className, description, rejectText, title]);
