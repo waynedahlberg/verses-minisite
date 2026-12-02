@@ -10,7 +10,9 @@ export default function Home() {
         <main className="reveal-landing flex flex-1 flex-col">
           <div className="grid flex-1 grid-cols-1 items-start gap-14 py-12 lg:-mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-center lg:gap-10 lg:py-20">
             <Intro />
-            <Stage />
+            <div>
+              <Stage />
+            </div>
           </div>
         </main>
       </div>

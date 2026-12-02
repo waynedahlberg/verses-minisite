@@ -36,12 +36,11 @@ const Blog138 = ({ heading, description, posts, className }: Blog138Props) => {
           )}
         </div>
 
-        <ol className="mt-10 border-t sm:mt-12">
-          {visible.map((post, index) => (
+        <ol className="reveal-items mt-10 border-t sm:mt-12">
+          {visible.map((post) => (
             <li
               key={post.id ?? post.href ?? post.title}
-              className="animate-in border-b duration-500 fill-mode-both fade-in slide-in-from-bottom-2 motion-reduce:animate-none"
-              style={{ animationDelay: `${index * 50}ms` }}
+              className="border-b"
             >
               <Link
                 href={post.href ?? "#"}

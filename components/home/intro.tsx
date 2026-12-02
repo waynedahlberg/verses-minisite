@@ -19,28 +19,26 @@ export function Intro() {
           <span className="block">every day.</span>
         </h1>
       </div>
-      <div className="reveal-items">
-        <div className="flex w-full max-w-md flex-col gap-8">
-          <p className="text-pretty text-base leading-relaxed text-muted-foreground">
-            Verses is a calm way to build a daily scripture reading habit.
-            Swipe verse-by-verse, scroll whole chapters, or listen in
-            Read-along mode. Set goals and reminders to see your progress, and
-            find any passage in just a few taps.
-          </p>
-          <div className="flex flex-col items-start gap-3">
-            <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-              Help shape Verses. Join the TestFlight and try it on your iPhone.
-            </p>
-            <TestFlightLink />
-          </div>
+      <div className="reveal-items flex w-full max-w-md flex-col gap-8">
+        <p className="text-pretty text-base leading-relaxed text-muted-foreground">
+          Verses is a calm way to build a daily scripture reading habit.
+          Swipe verse-by-verse, scroll whole chapters, or listen in
+          Read-along mode. Set goals and reminders to see your progress, and
+          find any passage in just a few taps.
+        </p>
+        <div className="flex flex-col items-start gap-3">
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-            Verses is not affiliated with{" "}
-            <span className="font-medium text-foreground">
-              The Church of Jesus Christ of{" "}
-              <span className="whitespace-nowrap">Latter-day Saints.</span>
-            </span>
+            Help shape Verses. Join the TestFlight and try it on your iPhone.
           </p>
+          <TestFlightLink />
         </div>
+        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+          Verses is not affiliated with{" "}
+          <span className="font-medium text-foreground">
+            The Church of Jesus Christ of{" "}
+            <span className="whitespace-nowrap">Latter-day Saints.</span>
+          </span>
+        </p>
       </div>
     </section>
   );
