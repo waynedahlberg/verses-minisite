@@ -13,7 +13,7 @@ export function Intro() {
           priority
           className="size-20"
         />
-        <h1 className="font-display text-[clamp(2.25rem,1.15rem_+_4.5vw,3.75rem)] leading-[1.1] tracking-tight opacity-90">
+        <h1 className="font-display text-[clamp(2.0rem,1.15rem_+_4.5vw,3.5rem)] leading-[1.1] tracking-tight opacity-90">
           <span className="block">Read the</span>
           <span className="block">Scriptures</span>
           <span className="block">every day.</span>

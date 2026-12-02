@@ -118,12 +118,9 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       handlers.onMouseLeave();
     }, [handlers]);
 
-    const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
-
     const selectedRect = tabRects[selectedIndex];
     const hoverRect =
       hoveredIndex !== null ? tabRects[hoveredIndex] : null;
-    const focusRect = focusedIndex !== null ? tabRects[focusedIndex] : null;
     const isHoveringSelected = hoveredIndex === selectedIndex;
     // The hover pill never travels out of, or across, the selected tab: a
     // hover that starts from nothing or from the selected tab, or that
@@ -164,25 +161,14 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                             .closest("[data-fluid-hover-index]")
                             ?.getAttribute("data-fluid-hover-index");
                           if (indexAttr != null) {
-                            const idx = Number(indexAttr);
-                            setHoveredIndex(idx);
-                            setFocusedIndex(
-                              (e.target as HTMLElement).matches(":focus-visible") ? idx : null
-                            );
+                            setHoveredIndex(Number(indexAttr));
                           }
                         }} onBlur={(e: React.FocusEvent<HTMLDivElement>) => {
                           if (containerRef.current?.contains(e.relatedTarget as Node)) return;
-                          setFocusedIndex(null);
                           if (isMouseInside.current) return;
                           setHoveredIndex(null);
                         }} className={cn(
-                          // -mx-1 px-1 / -my-1 py-1 give the 2px-outset focus ring room
-                          // to draw without being clipped by overflow-x-auto. The
-                          // max-width allows for the negative margins: fit-content
-                          // parents size against the margin box (8px narrower than the
-                          // border box), so a plain max-w-full would clamp the list 8px
-                          // too small and clip the first/last tab's ring.
-                          "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-[calc(100%_+_8px)] scrollbar-hide -mx-1 px-1 -my-1 py-1",
+                          "relative flex items-center gap-0.5 select-none overflow-x-auto max-w-full scrollbar-hide",
                           className
                         )} {...props}>{/* Selected pill */}{selectedRect && (
                           <motion.div
@@ -218,24 +204,6 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                                 top: hoverRect.top,
                                 height: hoverRect.height,
                                 opacity: 0.4,
-                              }}
-                              exit={{ opacity: 0, transition: spring.fast.exit }}
-                              transition={{
-                                ...spring.fast,
-                                opacity: { duration: 0.08 },
-                              }}
-                            />
-                          )}
-                        </AnimatePresence>{/* Focus ring */}<AnimatePresence>
-                          {focusRect && (
-                            <motion.div
-                              className={cn("absolute pointer-events-none z-20 border border-[color:var(--focus-ring,#6B97FF)]", shape.focusRing)}
-                              initial={false}
-                              animate={{
-                                left: focusRect.left - 2,
-                                top: focusRect.top - 2,
-                                width: focusRect.width + 4,
-                                height: focusRect.height + 4,
                               }}
                               exit={{ opacity: 0, transition: spring.fast.exit }}
                               transition={{
