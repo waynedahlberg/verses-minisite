@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Placeholder page",
 };
 
-const themeScript = `(function(){try{var key="theme";var stored=localStorage.getItem(key);var theme=stored==="light"||stored==="dark"||stored==="system"?stored:"system";var mq=window.matchMedia("(prefers-color-scheme: dark)");var apply=function(next){var dark=next==="dark"||(next!=="light"&&mq.matches);document.documentElement.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.dataset.theme=next};apply(theme);mq.addEventListener("change",function(){var current=localStorage.getItem(key);if(current==="light"||current==="dark")return;apply("system")})}catch(e){}})()`;
+const themeScript = `(function(){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");var apply=function(){var dark=mq.matches;document.documentElement.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light"};apply();mq.addEventListener("change",apply)}catch(e){}})()`;
 
 export const viewport: Viewport = {
   colorScheme: "light dark",

@@ -77,10 +77,11 @@ function CookieBanner13({
       {
         id: TOAST_ID,
         duration: Infinity,
-        position: "bottom-right",
+        position: "bottom-left",
         unstyled: true,
         dismissible: false,
         className: "bg-muted",
+        offset: { bottom: 88, left: 16, right: 16 },
       },
     );
   }, [acceptText, className, description, rejectText, title]);

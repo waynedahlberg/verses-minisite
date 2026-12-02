@@ -336,10 +336,12 @@ SelectTrigger.displayName = "SelectTrigger";
 interface SelectContentProps {
   className?: string;
   children: ReactNode;
+  side?: "top" | "bottom" | "left" | "right";
+  align?: "start" | "center" | "end";
 }
 
 const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
-  ({ className, children }, ref) => {
+  ({ className, children, side = "bottom", align = "start" }, ref) => {
     const { open, value, unmount } = useSelectContext();
     const shape = usePopupShape();
     const containerRef = useRef<HTMLDivElement>(null);
@@ -463,9 +465,10 @@ const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
             if (node) contentId.current = node.id;
           }}
           position="popper"
-          side="bottom"
-          align="start"
+          side={side}
+          align={align}
           sideOffset={6}
+          collisionPadding={12}
           className="z-[var(--z-popover,60)]"
           // Radix hands focus back to the trigger with focus(), which the
           // browser may report as :focus-visible even after a pick with the

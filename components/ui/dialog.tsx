@@ -153,7 +153,8 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       <DialogPrimitive.Portal forceMount container={container ?? undefined}>
         <DialogPrimitive.Overlay forceMount asChild><motion.div className={cn(
                           container ? "absolute" : "fixed",
-                          "inset-0 z-[var(--z-overlay,40)] bg-black/40 dark:bg-black/80"
+                          "inset-0 z-[var(--z-overlay,40)] bg-black/40 dark:bg-black/80",
+                          !open && "pointer-events-none"
                         )} initial={{ opacity: 0 }} animate={{ opacity: open ? 1 : 0 }} transition={open ? spring.slow : spring.slow.exit} /></DialogPrimitive.Overlay>
         <DialogPrimitive.Content ref={ref} forceMount {...props} asChild><motion.div className={cn(
                           container ? "absolute" : "fixed",

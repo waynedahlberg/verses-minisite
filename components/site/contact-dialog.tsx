@@ -8,7 +8,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Field,
@@ -56,19 +55,31 @@ export function ContactDialog({
     setSent(false);
   }
 
+  function openDialog() {
+    setOpen(true);
+  }
+
+  const trigger =
+    children == null ? (
+      <button type="button" className={`${linkClass} touch-manipulation`} onClick={openDialog}>
+        Contact
+      </button>
+    ) : (
+      <span className="inline-flex" onClick={openDialog}>
+        {children}
+      </span>
+    );
+
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next);
-        if (!next) reset();
-      }}
-    >
-      {children ? (
-        <DialogTrigger asChild>{children}</DialogTrigger>
-      ) : (
-        <DialogTrigger className={linkClass}>Contact</DialogTrigger>
-      )}
+    <>
+      {trigger}
+      <Dialog
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next);
+          if (!next) reset();
+        }}
+      >
       <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Get in touch</DialogTitle>
@@ -149,6 +160,7 @@ export function ContactDialog({
           </form>
         )}
       </DialogContent>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }

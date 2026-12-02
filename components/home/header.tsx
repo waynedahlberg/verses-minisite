@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { IconMail } from "@tabler/icons-react";
 import { ContactDialog } from "@/components/site/contact-dialog";
 import { TestFlightLink } from "@/components/home/testflight-link";
 
@@ -16,28 +17,17 @@ function Mark() {
   );
 }
 
-function HeartIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M8 13.2 2.7 8.1C1.5 6.9 1.6 4.9 2.9 3.8a2.9 2.9 0 0 1 4-.1L8 4.7l1.1-1a2.9 2.9 0 0 1 4 .1c1.3 1.1 1.4 3.1.2 4.3L8 13.2Z"
-      />
-    </svg>
-  );
-}
-
 export function Header() {
   return (
-    <header className="relative z-10 flex h-20 items-center justify-between gap-4">
+    <header className="relative z-10 flex h-20 items-center justify-between gap-3 sm:gap-4">
       <Link
         href="/"
         className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight whitespace-nowrap"
       >
         <Mark />
-        <span className="hover:underline max-sm:sr-only sm:not-sr-only">Verses</span>
+        <span className="hover:underline">Verses</span>
       </Link>
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-8">
         <Link
           href="/blog"
           className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -47,12 +37,14 @@ export function Header() {
         <ContactDialog>
           <button
             type="button"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]"
+            aria-label="Contact"
+            className="inline-flex size-9 touch-manipulation items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)] sm:h-9 sm:w-auto sm:gap-1.5 sm:px-3.5 sm:text-sm sm:font-medium"
           >
-            Contact
+            <IconMail className="size-4 sm:hidden" stroke={2} aria-hidden="true" />
+            <span className="max-sm:hidden">Contact</span>
           </button>
         </ContactDialog>
-        <TestFlightLink />
+        <TestFlightLink compactOnMobile />
       </div>
     </header>
   );

@@ -8,6 +8,7 @@
 
 /* Class-based dark mode. A script on <html> applies the stored appearance, or the system preference when that choice is system. */
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant pointer-coarse (@media (pointer: coarse));
 @custom-variant label (& [data-label]);
 @custom-variant focus-input-within (&:has(input:focus));
 
