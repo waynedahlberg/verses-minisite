@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ContactDialog } from "@/components/site/contact-dialog";
+import { TestFlightLink } from "@/components/home/testflight-link";
 
 export function Intro() {
   return (
@@ -30,11 +29,9 @@ export function Intro() {
           </p>
           <div className="flex flex-col items-start gap-3">
             <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-              Help shape Verses by sharing your feedback and ideas.
+              Help shape Verses. Join the TestFlight and try it on your iPhone.
             </p>
-            <ContactDialog>
-              <Button variant="secondary">Share feedback</Button>
-            </ContactDialog>
+            <TestFlightLink />
           </div>
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
             Verses is not affiliated with{" "}

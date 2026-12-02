@@ -1,0 +1,13 @@
+import { IconPropeller } from "@tabler/icons-react";
+
+const testflightClassName =
+  "inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-solid px-3.5 text-sm font-medium text-brand-950 transition-colors hover:bg-brand-solid_hover";
+
+export function TestFlightLink() {
+  return (
+    <a href="#sponsor" className={testflightClassName}>
+      <IconPropeller className="size-3.5" aria-hidden="true" stroke={2} />
+      Join TestFlight
+    </a>
+  );
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconPropeller } from '@tabler/icons-react';
+import { ContactDialog } from "@/components/site/contact-dialog";
+import { TestFlightLink } from "@/components/home/testflight-link";
 
 function Mark() {
   return (
@@ -43,20 +44,15 @@ export function Header() {
         >
           Blog
         </Link>
-        <a
-          href="#source"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]"
-        >
-          {/* <IconMail className="size-3.5" aria-hidden="true" stroke={2} /> */}
-          Contact
-        </a>
-        <a
-          href="#sponsor"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-solid px-3.5 text-sm font-medium text-brand-950 transition-colors hover:bg-brand-solid_hover"
-        >
-          <IconPropeller className="size-3.5" aria-hidden="true" stroke={2} />
-          Join TestFlight
-        </a>
+        <ContactDialog>
+          <button
+            type="button"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]"
+          >
+            Contact
+          </button>
+        </ContactDialog>
+        <TestFlightLink />
       </div>
     </header>
   );

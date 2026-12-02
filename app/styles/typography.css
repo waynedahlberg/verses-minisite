@@ -1,20 +1,20 @@
 .prose:not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-    --tw-prose-body: var(--color-text-tertiary);
-    --tw-prose-headings: var(--color-text-primary);
-    --tw-prose-lead: var(--color-text-tertiary);
-    --tw-prose-links: var(--color-text-tertiary);
-    --tw-prose-bold: var(--color-text-primary);
-    --tw-prose-counters: var(--color-text-tertiary);
-    --tw-prose-bullets: var(--color-text-tertiary);
-    --tw-prose-hr: var(--color-border-secondary);
-    --tw-prose-quotes: var(--color-text-primary);
+    --tw-prose-body: var(--muted-foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--muted-foreground);
+    --tw-prose-links: var(--foreground);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-counters: var(--muted-foreground);
+    --tw-prose-bullets: var(--muted-foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--foreground);
     --tw-prose-quote-borders: var(--color-fg-brand-primary_alt);
-    --tw-prose-captions: var(--color-text-tertiary);
-    --tw-prose-code: var(--color-text-tertiary);
-    --tw-prose-pre-code: var(--color-text-tertiary);
-    --tw-prose-pre-bg: var(--color-bg-primary);
-    --tw-prose-th-borders: var(--color-border-primary);
-    --tw-prose-td-borders: var(--color-border-secondary);
+    --tw-prose-captions: var(--muted-foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-pre-code: var(--foreground);
+    --tw-prose-pre-bg: var(--muted);
+    --tw-prose-th-borders: var(--border);
+    --tw-prose-td-borders: var(--border);
 
     /* Base */
     color: var(--tw-prose-body);
@@ -233,19 +233,78 @@
 
     /* Inline code element */
     &:where(code:not(pre code)) {
+        color: var(--tw-prose-code);
         font-size: 0.875rem;
         line-height: 1.25rem;
-        font-weight: 700;
+        font-weight: 600;
         border-radius: 6px;
         padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
         margin: calc(var(--spacing) * -0.5) 0px;
-        background: var(--color-bg-secondary);
-        box-shadow: 0 0 0 1px var(--color-border-secondary);
+        background: var(--muted);
+        box-shadow: 0 0 0 1px var(--border);
+        white-space: nowrap;
 
         &::before,
         &::after {
             content: "";
         }
+    }
+
+    &:where(kbd) {
+        font-family: var(--font-mono);
+        font-size: 0.8125em;
+        font-weight: 500;
+        color: var(--foreground);
+        background: var(--muted);
+        box-shadow: 0 0 0 1px var(--border);
+        border-radius: 6px;
+        padding: 0.1em 0.4em;
+    }
+
+    &:where(pre) {
+        color: var(--tw-prose-pre-code);
+        background: var(--tw-prose-pre-bg);
+        border-radius: var(--radius-xl);
+        padding: calc(var(--spacing) * 4);
+        overflow-x: auto;
+        margin-top: calc(var(--spacing) * 6);
+        margin-bottom: calc(var(--spacing) * 6);
+    }
+
+    &:where(pre code) {
+        font-weight: 400;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        white-space: inherit;
+    }
+
+    &:where(table) {
+        width: 100%;
+        table-layout: auto;
+        font-size: var(--text-sm);
+        line-height: var(--text-sm--line-height);
+        margin-top: calc(var(--spacing) * 6);
+        margin-bottom: calc(var(--spacing) * 6);
+    }
+
+    &:where(thead th) {
+        color: var(--tw-prose-headings);
+        font-weight: 500;
+        text-align: start;
+        padding: 0 0 calc(var(--spacing) * 2);
+        border-bottom: 1px solid var(--tw-prose-th-borders);
+    }
+
+    &:where(tbody td) {
+        color: var(--tw-prose-body);
+        padding: calc(var(--spacing) * 3) 0;
+        border-bottom: 1px solid var(--tw-prose-td-borders);
+        vertical-align: top;
+    }
+
+    &:where(tbody tr:last-child td) {
+        border-bottom: none;
     }
 }
 
@@ -411,12 +470,12 @@
         &:where(code:not(pre code)) {
             font-size: 0.875rem;
             line-height: 1.25rem;
-            font-weight: 700;
+            font-weight: 600;
             border-radius: 6px;
             padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
             margin: calc(var(--spacing) * -0.5) 0px;
-            background: var(--color-bg-secondary);
-            box-shadow: 0 0 0 1px var(--color-border-secondary);
+            background: var(--muted);
+            box-shadow: 0 0 0 1px var(--border);
         }
     }
 }

@@ -75,7 +75,7 @@ export function ContactDialog({
           <DialogDescription>
             {sent
               ? "Thanks. This preview keeps the note on this page and does not send it anywhere."
-              : "Tell us what you ran into, what you want, or what is on your mind."}
+              : "Report a bug, suggest a feature, or share your ideas."}
           </DialogDescription>
         </DialogHeader>
         {sent ? (

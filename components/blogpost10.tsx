@@ -44,7 +44,7 @@ const Blogpost10 = ({
           <p className="mt-3 text-sm text-muted-foreground">{dated}</p>
         ) : null}
 
-        <article className="prose mt-10 dark:prose-invert">{children}</article>
+        <article className="prose mt-10">{children}</article>
       </div>
     </section>
   );
