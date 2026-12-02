@@ -26,19 +26,16 @@ export function Intro() {
           Read-along mode. Set goals and reminders to see your progress, and
           find any passage in just a few taps.
         </p>
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-            Help shape Verses. Join the TestFlight and try it on your iPhone.
+
+        <p className="text-pretty text-base leading-relaxed text-muted-foreground italic">
+          Coming soon to the App Store.
+        </p>
+        <div className="flex flex-col items-start gap-6">
+          <p className="text-pretty text-sm leading-relaxed text-secondary-foreground">
+            You can help shape Verses by joining the TestFlight and sharing bugs, ideas and general feedback. Requires iOS 27.0 or later.
           </p>
           <TestFlightLink />
         </div>
-        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          Verses is not affiliated with{" "}
-          <span className="font-medium text-foreground">
-            The Church of Jesus Christ of{" "}
-            <span className="whitespace-nowrap">Latter-day Saints.</span>
-          </span>
-        </p>
       </div>
     </section>
   );

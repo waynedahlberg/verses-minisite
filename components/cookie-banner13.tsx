@@ -35,7 +35,7 @@ function CookieCard({
   return (
     <div
       className={cn(
-        "relative z-10 w-[min(24rem,calc(100vw-2rem))] rounded-xl bg-muted p-4 text-foreground shadow-2xl shadow-black/10",
+        "relative z-10 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl bg-muted p-4 text-foreground shadow-2xl shadow-black/10",
         className,
       )}
     >
@@ -80,7 +80,7 @@ function CookieBanner13({
         position: "bottom-left",
         unstyled: true,
         dismissible: false,
-        className: "bg-muted",
+        className: "bg-transparent p-0 shadow-none",
         style: { marginBottom: 72 },
       },
     );

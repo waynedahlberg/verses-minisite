@@ -40,6 +40,7 @@ html.dark {
 
 html,
 body {
+    min-height: 100dvh;
     background-color: var(--background);
     font-family: var(--font-body);
     font-optical-sizing: auto;

@@ -79,7 +79,7 @@ export function Stage() {
   }, [selected]);
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-8 lg:max-w-none">
+    <div className="mx-auto flex w-full flex-col items-center gap-8 max-lg:-mx-4 max-lg:w-[calc(100%+2rem)]">
       <div
         role="tabpanel"
         id={`${STAGE_ID}-panel-${selected}`}
@@ -106,7 +106,7 @@ export function Stage() {
         className="max-w-full flex-wrap justify-center"
       >
         {stages.map((stage, index) => (
-          <TabsItem key={stage.label} index={index} label={stage.label} />
+          <TabsItem key={stage.label} index={index} label={stage.label}  />
         ))}
       </Tabs>
     </div>
